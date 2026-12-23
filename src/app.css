@@ -1,0 +1,51 @@
+@import "tailwindcss";
+@plugin 'flowbite/plugin';
+
+/* Mantém dark mode como class-based para impedir que o tema escuro do sistema
+   afete os componentes Flowbite. Como nenhuma classe .dark é adicionada,
+   o dark mode nunca ativa — tudo sempre aparece no tema claro. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@source "../node_modules/flowbite-svelte/dist";
+@source "../node_modules/flowbite-svelte-icons/dist";
+
+@theme {
+  --font-sans: 'Poppins', sans-serif;
+  --breakpoint-wide: 1500px;
+
+  --color-primary-50: #eff6ff;
+  --color-primary-100: #dbeafe;
+  --color-primary-200: #bfdbfe;
+  --color-primary-300: #93c5fd;
+  --color-primary-400: #60a5fa;
+  --color-primary-500: #3b82f6;
+  --color-primary-600: #2563eb;
+  --color-primary-700: #1d4ed8;
+  --color-primary-800: #1e40af;
+  --color-primary-900: #1e3a8a;
+}
+
+@keyframes progress {
+  0%   { transform: translateX(-133%); }
+  100% { transform: translateX(300%); }
+}
+.animate-progress {
+  animation: progress 1.5s infinite linear;
+  will-change: transform;
+}
+
+@layer base {
+  input[type="search"]::-webkit-search-cancel-button {
+    display: none;
+  }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    color: #111827;
+  }
+
+  tbody td,
+  tbody th {
+    color: #111827;
+  }
+}

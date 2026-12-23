@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node -e \"const s = 'Relatórios'; const n = s.toLowerCase\\(\\).normalize\\('NFD'\\).replace\\(/[̀-ͯ]/g,''\\).trim\\(\\); console.log\\(n\\);\")",
+      "Bash(node -e \"const l = require\\('./node_modules/lucide-svelte/dist/lucide-svelte.cjs.js'\\); console.log\\('Eye:', !!l.Eye\\); console.log\\('Receipt:', !!l.Receipt\\); console.log\\('List:', !!l.List\\); console.log\\('TrendingUp:', !!l.TrendingUp\\);\")",
+      "Bash(dir node_modules\\\\lucide-svelte\\\\dist /b)"
+    ]
+  }
+}
