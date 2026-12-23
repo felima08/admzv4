@@ -286,15 +286,15 @@ type TerminalAssociado = {
     <ListContainer
       data={sorted}
       columns={[
-        { label: 'ID',        key: 'vendedor_id', class: 'text-right' },
-        { label: 'Nome Impresso',  key: 'nome' },
-        { label: 'Gerente',   key: 'nome_gerente' },
-        { label: 'Região',    key: 'nome_regiao' },
-        { label: 'Cobrador',  key: 'nome_cobrador' },
-        { label: 'Terminais', key: 'qtde_terminais', class: 'text-center' },
-        { label: 'Comissão',  key: 'comissao', class: 'text-right' },
-       
-      ]}
+    { label: 'ID', key: 'vendedor_id', class: 'text-right' },
+    { label: 'Nome Impresso', key: 'nome' },
+    { label: 'Gerente', key: 'nome_gerente' },
+    { label: 'Região', key: 'nome_regiao' },
+    { label: 'Cobrador', key: 'nome_cobrador' },
+    { label: '', class: 'w-10' },
+    { label: 'Terminais', key: 'qtde_terminais', align: 'center' },
+    { label: 'Comissão', key: 'comissao', class: 'text-right' },
+]}
       bind:sortField bind:sortDir
       onRowDblClick={openEdit}
       {getRowClass}
@@ -309,26 +309,25 @@ type TerminalAssociado = {
         <TableBodyCell class="py-3 px-2 text-[13px] text-gray-600 dark:text-gray-400 whitespace-nowrap">{v.nome_regiao ?? '—'}</TableBodyCell>
         <TableBodyCell class="py-3 px-2 text-[13px] text-gray-600 dark:text-gray-400 whitespace-nowrap">{v.nome_cobrador ?? '—'}</TableBodyCell>
 
-        <TableBodyCell class="py-3 px-2 text-center">
-    <div class="flex items-center justify-center gap-3 w-full">
-        <button
-    type="button"
-    onclick={() => openTerminal(v)}
-    title="Gerenciar terminais"
-    class="shrink-0 text-gray-900 hover:text-blue-600 dark:text-gray-200 cursor-pointer"
->
-    <IconDeviceMobileCog
-        size={22}
-        stroke={2}
-    />
-</button>
+      <!-- Ícone mobile: coluna exclusiva -->
+<TableBodyCell class="py-3 px-2 w-10">
+    <button
+        type="button"
+        onclick={() => openTerminal(v)}
+        title="Gerenciar terminais"
+        class="flex items-center justify-center text-gray-900 hover:text-blue-600 dark:text-gray-200 cursor-pointer"
+    >
+        <IconDeviceMobileCog size={22} stroke={2} />
+    </button>
+</TableBodyCell>
 
-        <span class="text-[13px] text-gray-600 dark:text-gray-400">
+<!-- Números dos terminais -->
+<TableBodyCell class="py-3 px-2 text-center">
+    <span class="text-[13px] text-gray-600 dark:text-gray-400">
         {terminaisPorVendedor[v.vendedor_id]
-                ?.map((terminal: TerminalAssociado) => terminal.terminal_id)
-                .join(', ') || 'Sem terminais'}
-        </span>
-    </div>
+            ?.map((terminal: TerminalAssociado) => terminal.terminal_id)
+            .join(', ') || 'Sem terminais'}
+    </span>
 </TableBodyCell>
         <TableBodyCell class="py-3 px-2 text-right tabular-nums text-[13px] text-gray-600 dark:text-gray-400 whitespace-nowrap">{formatComissao(v.comissao)}</TableBodyCell>
 
